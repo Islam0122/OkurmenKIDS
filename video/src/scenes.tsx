@@ -241,7 +241,7 @@ export function SceneAchievements({dur}: {dur: number}) {
         x={WIN.x} y={WIN.y} width={WIN.width} src="shots/achievements-viewport.png" imgW={1920} imgH={1080}
         keys={[[0, 1, 0.5, 0.5], [70, 1.7, 0.42, 0.62], [140, 1.7, 0.42, 0.8], [dur, 1.7, 0.42, 0.8]]}
       />
-      <div style={{position: 'absolute', left: 120, top: 600, width: 560, padding: 26, boxSizing: 'border-box', borderRadius: 24, background: '#fff', fontFamily: FONT, color: C.ink, display: 'flex', gap: 20, alignItems: 'center', opacity: clamp(toast, 0, 1), transform: `translateX(${(1 - clamp(toast, 0, 1)) * -80}px)`, boxShadow: '0 30px 60px rgba(0,0,0,0.4)'}}>
+      <div style={{position: 'absolute', left: 120, top: 770, width: 560, padding: 26, boxSizing: 'border-box', borderRadius: 24, background: '#fff', fontFamily: FONT, color: C.ink, display: 'flex', gap: 20, alignItems: 'center', opacity: clamp(toast, 0, 1), transform: `translateX(${(1 - clamp(toast, 0, 1)) * -80}px)`, boxShadow: '0 30px 60px rgba(0,0,0,0.4)'}}>
         <Medal size={96} from="#3b82c4" to="#1f4f8a" rim="#bcd6f0" icon={<span style={{fontSize: 34}}>★</span>} />
         <div>
           <div style={{fontSize: 18, fontWeight: 700, color: C.greenDeep, letterSpacing: 1.5, textTransform: 'uppercase'}}>Новое достижение</div>
