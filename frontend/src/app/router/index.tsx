@@ -487,6 +487,7 @@ export const router = createBrowserRouter(withHydrateFallback([
               { path: 'attendance', lazy: async () => ({ Component: (await import('@/features/studentPortal/pages/AttendancePage')).StudentAttendancePage }) },
               { path: 'reports', lazy: async () => ({ Component: (await import('@/features/studentPortal/pages/ReportsPage')).StudentReportsPage }) },
               { path: 'achievements', lazy: async () => ({ Component: (await import('@/features/studentPortal/pages/AchievementsPage')).StudentAchievementsPage }) },
+              { path: 'leaderboard', lazy: async () => ({ Component: (await import('@/features/studentPortal/pages/LeaderboardPage')).StudentLeaderboardPage }) },
               { path: 'community', lazy: async () => ({ Component: (await import('@/features/studentPortal/pages/CommunityPage')).StudentCommunityPage }) },
               { path: 'community/u/:id', lazy: async () => ({ Component: (await import('@/features/studentPortal/pages/CommunityProfilePage')).StudentCommunityProfilePage }) },
               { path: 'payments', lazy: async () => ({ Component: (await import('@/features/studentPortal/pages/PaymentsPage')).StudentPaymentsPage }) },

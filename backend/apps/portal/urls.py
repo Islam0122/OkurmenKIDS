@@ -27,6 +27,7 @@ urlpatterns = [
     path(f"{student}payments/receipts/<int:receipt_id>/", views.ReceiptDetailView.as_view(), name="receipt-detail"),
     path(f"{student}payments/receipts/<int:receipt_id>/pdf/", views.ReceiptPdfView.as_view(), name="receipt-pdf"),
     path(f"{student}achievements/", views.AchievementsView.as_view(), name="achievements"),
+    path(f"{student}leaderboard/", views.LeaderboardView.as_view(), name="leaderboard"),
     path(f"{student}reports/monthly/", views.MonthlyReportView.as_view(), name="monthly-report"),
     path(f"{student}reports/monthly/pdf/", views.MonthlyReportPdfView.as_view(), name="monthly-report-pdf"),
     # «Сообщество» (apps.community) — as the selected child.

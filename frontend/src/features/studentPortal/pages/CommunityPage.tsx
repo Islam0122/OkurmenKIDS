@@ -68,7 +68,7 @@ export const CATEGORY_STYLE: Record<CommunityCategory, { icon: typeof Star; tone
   achievement: { icon: Award, tone: 'bg-brand-50 text-brand-700' },
   project: { icon: Rocket, tone: 'bg-sky-50 text-sky-700' },
   learning_progress: { icon: GraduationCap, tone: 'bg-violet-50 text-violet-700' },
-  news: { icon: Newspaper, tone: 'bg-emerald-600 text-white' },
+  news: { icon: Newspaper, tone: 'bg-xp text-[#4a2f00]' },
 }
 
 const STATUS_TONE: Record<PostStatus, string> = {
@@ -97,7 +97,7 @@ export function AuthorAvatar({ author, size = 'md' }: { author: Pick<CommunityAu
   const cls = size === 'sm' ? 'size-8 text-[11px]' : size === 'lg' ? 'size-20 text-2xl' : 'size-11 text-sm'
   if (author.type === 'academy') {
     return (
-      <span className={cn(cls, 'flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-emerald-700 text-white ring-2 ring-white')}>
+      <span className={cn(cls, 'flex shrink-0 items-center justify-center rounded-full bg-brand-500 text-white ring-2 ring-white')}>
         <Megaphone className="size-1/2" aria-hidden />
       </span>
     )

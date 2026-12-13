@@ -14,6 +14,8 @@ import type {
   PortalHomework,
   PortalHomeworkDetail,
   PortalLesson,
+  PortalLeaderboard,
+  LeaderboardPeriodKind,
   PortalMe,
   PortalNotification,
   PortalFinance,
@@ -50,6 +52,7 @@ export const studentPortalApi = {
   notifications: (id: number) => get<{ results: PortalNotification[] }>(`${s(id)}/notifications/`),
   feedback: (id: number) => get<{ results: FeedbackItem[] }>(`${s(id)}/feedback/`),
   achievements: (id: number) => get<AchievementsOverview>(`${s(id)}/achievements/`),
+  leaderboard: (id: number, period: LeaderboardPeriodKind) => get<PortalLeaderboard>(`${s(id)}/leaderboard/`, { period }),
   payments: (id: number) => get<PortalFinance>(`${s(id)}/payments/`),
   transactions: (id: number, status: TransactionFilter) =>
     get<{ results: PortalTransaction[] }>(`${s(id)}/payments/transactions/`, { status }),

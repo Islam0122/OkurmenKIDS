@@ -30,7 +30,7 @@ from rest_framework.views import APIView
 from .access import is_portal_user
 from .models import PortalAccount
 from .serializers import PasswordChangeSerializer
-from .services import accounts, attendance, data, finance, gamification, report_pdf, reports, scope
+from .services import accounts, attendance, data, finance, gamification, leaderboard, report_pdf, reports, scope
 
 TAGS = ["Student & Parent Portal"]
 
@@ -199,6 +199,22 @@ class FeedbackView(PortalView):
 class AchievementsView(PortalView):
     def get(self, request, student_id):
         return Response(gamification.overview(self.student(student_id), today=self.today()))
+
+
+@extend_schema(tags=TAGS, responses={200: dict})
+class LeaderboardView(PortalView):
+    """The student's own place in the school ranking (same rules as the public board)."""
+
+    def get(self, request, student_id):
+        from apps.leaderboard import services as board
+
+        student = self.student(student_id)
+        params = request.query_params
+        try:
+            period = board.resolve_period(params.get("period"), params.get("year"), params.get("month"), params.get("week_start"))
+        except board.LeaderboardError as exc:
+            raise DRFValidationError({"detail": str(exc)})
+        return Response(leaderboard.overview(student, period=period))
 
 
 @extend_schema(tags=TAGS, responses={200: dict})

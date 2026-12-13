@@ -16,6 +16,7 @@ vi.mock('@/api/studentPortal', () => ({
     nextHomework: vi.fn(),
     homework: vi.fn(),
     achievements: vi.fn(),
+    leaderboard: vi.fn(),
     payments: vi.fn(),
     transactions: vi.fn(),
     paymentDocuments: vi.fn(),
@@ -503,7 +504,7 @@ describe('Attendance dashboard (read-only, KPI rules)', () => {
   it('colours the calendar by status and lists every lesson of a day', async () => {
     renderAttendance()
     const day3 = await screen.findByRole('button', { name: `${ym}-03: Был, Опоздал` })
-    expect(day3.className).toContain('bg-brand-50') // present → green
+    expect(day3.className).toContain('bg-success-soft') // present → semantic success green
     expect(screen.getByRole('button', { name: `${ym}-05: Не был` }).className).toContain('bg-danger-soft') // red
     expect(screen.getByRole('button', { name: `${ym}-07: Уважительная причина` }).className).toContain('bg-info-soft') // blue
     await userEvent.setup().click(day3)

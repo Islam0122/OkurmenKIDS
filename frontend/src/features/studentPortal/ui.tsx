@@ -15,8 +15,8 @@ import { usePortalI18n, type translate } from './i18n'
 /**
  * Building blocks of the Student & Parent Portal — one visual language for
  * every page: white cards with an 18px radius and a soft shadow on a very
- * light gray canvas, Manrope type, graphite text and the Okurmen Kids green
- * as the only accent (LMS tokens in index.css: brand-*, ink-*, surface-*).
+ * light gray canvas, Manrope type, graphite text, deep purple as the accent
+ * and yellow for XP / rewards (green only for success states) (LMS tokens in index.css: brand-*, ink-*, surface-*).
  * Motion is short and subtle (.sp-rise / .sp-grow / .sp-press) and switched
  * off for prefers-reduced-motion.
  */
@@ -103,7 +103,7 @@ export function Empty({ children, title, illustration = false }: { children?: Re
   )
 }
 
-/** Original line-and-fill drawing: a stack of books, a pencil and a small star — brand green only. */
+/** Original line-and-fill drawing: a stack of books, a pencil and a small star — brand purple and yellow. */
 export function EmptyIllustration({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 220 160" className={className} role="presentation" aria-hidden>
@@ -149,7 +149,7 @@ export const HW_STYLE: Record<HomeworkState, { tone: string; dot: string; icon: 
   not_submitted: { tone: 'bg-danger-soft text-danger', dot: 'bg-danger', icon: CircleX },
   submitted: { tone: 'bg-brand-50 text-brand-700', dot: 'bg-brand-500', icon: CheckCircle2 },
   late: { tone: 'bg-warning-soft text-warning', dot: 'bg-warning', icon: Clock },
-  checked: { tone: 'bg-brand-600 text-white', dot: 'bg-brand-600', icon: ShieldCheck },
+  checked: { tone: 'bg-success-soft text-success', dot: 'bg-success', icon: ShieldCheck },
 }
 
 export function HomeworkBadge({ state }: { state: HomeworkState }) {
@@ -159,7 +159,7 @@ export function HomeworkBadge({ state }: { state: HomeworkState }) {
 }
 
 const ATT_STYLE: Record<AttendanceMark, { tone: string; icon: typeof CheckCircle2 }> = {
-  present: { tone: 'bg-brand-50 text-brand-700', icon: CheckCircle2 },
+  present: { tone: 'bg-success-soft text-success', icon: CheckCircle2 },
   late: { tone: 'bg-warning-soft text-warning', icon: Clock },
   absent: { tone: 'bg-danger-soft text-danger', icon: XCircle },
   excused: { tone: 'bg-info-soft text-info', icon: AlertTriangle },
@@ -242,10 +242,10 @@ export function ProgressRing({ value, size = 88, label, stroke = 9 }: { value: n
   )
 }
 
-export function Bar({ value, className, tone = 'brand' }: { value: number | null; className?: string; tone?: 'brand' | 'light' }) {
+export function Bar({ value, className, tone = 'brand' }: { value: number | null; className?: string; tone?: 'brand' | 'light' | 'xp' }) {
   return (
-    <div className={cn('h-2.5 overflow-hidden rounded-full', tone === 'light' ? 'bg-white/25' : 'bg-brand-50', className)}>
-      <div className={cn('sp-grow h-full rounded-full', tone === 'light' ? 'bg-white' : 'bg-brand-500')}
+    <div className={cn('h-2.5 overflow-hidden rounded-full', tone === 'light' ? 'bg-white/25' : tone === 'xp' ? 'bg-xp-soft' : 'bg-brand-50', className)}>
+      <div className={cn('sp-grow h-full rounded-full', tone === 'light' ? 'bg-white' : tone === 'xp' ? 'bg-xp' : 'bg-brand-500')}
         style={{ width: `${Math.max(0, Math.min(100, value ?? 0))}%` }} />
     </div>
   )
@@ -274,10 +274,10 @@ export function Avatar({ student, size = 'md' }: { student: PortalStudent; size?
 
 // ---------------------------------------------------------------------------
 // Charts — inline SVG, palette validated (dataviz validator, light surface):
-// series 1 brand green #2f8f5b, series 2 info blue #2563a8.
+// series 1 brand purple #26107A, series 2 yellow #F5B42B.
 // ---------------------------------------------------------------------------
 
-export const SERIES = ['var(--color-brand-500)', 'var(--color-info)'] as const
+export const SERIES = ['var(--color-brand-500)', 'var(--color-xp)'] as const
 
 interface GroupedPoint {
   label: string
