@@ -39,7 +39,7 @@ export function StudentCommunityProfilePage() {
       {query.data ? (
         <div className="space-y-5">
           <section className="sp-card sp-rise overflow-hidden">
-            <div className="h-24 bg-gradient-to-r from-brand-500 via-emerald-500 to-teal-500 sm:h-28" />
+            <div className="h-24 bg-brand-500 sm:h-28" />
             <div className="-mt-10 flex flex-col items-center px-5 pb-5 text-center sm:-mt-12">
               <AuthorAvatar author={{ type: 'student', name: query.data.name, photo: query.data.photo }} size="lg" />
               <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-ink">{query.data.name}</h1>

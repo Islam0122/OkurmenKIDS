@@ -24,10 +24,10 @@ import { Empty, LoadError, PageTitle, PCard, ProgressRing, Skeleton, isoDate, le
 
 /** Status colours as specified: present green, absent red, late orange, excused blue, future/none gray. */
 export const STATE_STYLE: Record<LessonState, { dot: string; soft: string; text: string; icon: typeof CheckCircle2 }> = {
-  present: { dot: 'bg-[#2f8f5b]', soft: 'bg-brand-50', text: 'text-brand-700', icon: CheckCircle2 },
-  absent: { dot: 'bg-[#c7402e]', soft: 'bg-danger-soft', text: 'text-danger', icon: XCircle },
+  present: { dot: 'bg-success', soft: 'bg-success-soft', text: 'text-success', icon: CheckCircle2 },
+  absent: { dot: 'bg-danger', soft: 'bg-danger-soft', text: 'text-danger', icon: XCircle },
   late: { dot: 'bg-[#d97706]', soft: 'bg-[#fdf0dc]', text: 'text-[#9a5800]', icon: Clock },
-  excused: { dot: 'bg-[#2563a8]', soft: 'bg-info-soft', text: 'text-info', icon: ShieldCheck },
+  excused: { dot: 'bg-brand-500', soft: 'bg-info-soft', text: 'text-info', icon: ShieldCheck },
   unmarked: { dot: 'bg-[#b8c2bc]', soft: 'bg-surface-muted', text: 'text-ink-secondary', icon: CircleDashed },
   future: { dot: 'bg-[#d5ddd8]', soft: 'bg-surface-muted', text: 'text-ink-muted', icon: CalendarClock },
   cancelled: { dot: 'bg-[#d5ddd8]', soft: 'bg-surface-muted', text: 'text-ink-muted line-through', icon: CalendarX },
@@ -123,7 +123,7 @@ function StreakCard({ data }: { data: AttendanceOverview }) {
   return (
     <PCard title={t('atd.streak')} icon={<Flame className="size-4" aria-hidden />}>
       <div className="flex items-center gap-4">
-        <span className={cn('flex size-14 items-center justify-center rounded-2xl', current ? 'bg-gradient-to-br from-[#f6c453] to-[#d97706] text-white shadow-sm' : 'bg-surface-muted text-ink-muted')}>
+        <span className={cn('flex size-14 items-center justify-center rounded-2xl', current ? 'bg-gradient-to-br from-xp to-xp text-white shadow-sm' : 'bg-surface-muted text-ink-muted')}>
           <Flame className="size-7" aria-hidden />
         </span>
         <div>

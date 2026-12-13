@@ -376,3 +376,31 @@ export interface PortalReceiptDetail extends PortalReceipt {
   credit: string | null
   has_balances: boolean
 }
+
+/** «Рейтинг учеников» (GET /portal/students/:id/leaderboard/) — the public
+ * leaderboard's own rankings plus the signed-in student's own row. */
+export type LeaderboardPeriodKind = 'week' | 'month' | 'year'
+export type RankChange = { status: 'up' | 'down' | 'same' | 'new'; value: number } | null
+
+export interface PortalRankRow {
+  key: string
+  rank: number
+  name: string
+  initials: string
+  /** The student asked not to be listed by name — the name is a placeholder. */
+  hidden: boolean
+  xp: number
+  change: RankChange
+}
+
+export interface PortalLeaderboard {
+  period: { type: LeaderboardPeriodKind; start: string; end: string; is_current: boolean; year?: number; month?: number; week_start?: string }
+  previous_period: { start: string; end: string }
+  generated_at: string
+  participants: number
+  /** null — the student has no XP in this period (never a made-up place). */
+  me: (PortalRankRow & { breakdown: { attendance: number; homework: number; tests: number }; xp_to_next_place: number; next_place_rank: number | null }) | null
+  top: PortalRankRow[]
+  group: { name: string | null; me: { rank: number; of: number } | null; top: PortalRankRow[] }
+  rules: Record<string, unknown>
+}

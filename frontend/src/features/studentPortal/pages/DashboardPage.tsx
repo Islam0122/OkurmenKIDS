@@ -12,7 +12,8 @@ import type { Achievement, FeedbackItem, PortalHomework, PortalLesson, PortalNot
 import { LIVE_QUERY, PORTAL_KEY, usePortal } from '../context'
 import { usePortalI18n } from '../i18n'
 import type { TFunction } from '../i18n'
-import { Avatar, Bar, CARD_LINK, Empty, HomeworkBadge, HW_STYLE, LessonRow, LoadError, Loading, PCard, ProgressRing, lessonNo } from '../ui'
+import { Avatar, Bar, CARD_LINK, Empty, HomeworkBadge, HW_STYLE, LessonRow, LoadError, Loading, PCard, lessonNo } from '../ui'
+import { LeaderboardPreview } from './LeaderboardPreview'
 
 export function notificationText(t: TFunction, n: PortalNotification): string {
   const p = n.params
@@ -154,7 +155,7 @@ function NextLessonCard({ lesson }: { lesson: PortalLesson | undefined }) {
 
 export function StudentDashboardPage() {
   const { student, me } = usePortal()
-  const { t, month } = usePortalI18n()
+  const { t, month, date } = usePortalI18n()
   const { data, isPending, isError, refetch } = useQuery({
     queryKey: [...PORTAL_KEY, 'dashboard', student.id],
     queryFn: () => studentPortalApi.dashboard(student.id),
@@ -167,43 +168,44 @@ export function StudentDashboardPage() {
   const nextLesson = data.today_lessons.find((l) => l.status === 'scheduled' || l.status === 'in_progress') ?? data.upcoming_lessons[0]
   const pct = (v: number | null) => (v === null ? '—' : `${Math.round(v)}%`)
 
+  const todayCount = data.today_lessons.filter((l) => l.status !== 'cancelled').length
+
   return (
     <div className="space-y-5">
       {/* Welcome */}
-      <section className="sp-card sp-rise relative overflow-hidden p-5 sm:p-7">
-        <svg className="pointer-events-none absolute -left-16 -top-20 hidden h-52 w-52 text-brand-50 sm:block" viewBox="0 0 200 200" aria-hidden>
-          <circle cx="100" cy="100" r="100" fill="currentColor" opacity="0.7" />
-        </svg>
-        <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex min-w-0 items-center gap-4">
-            <span className="hidden sm:block"><Avatar student={student} size="lg" /></span>
-            <span className="sm:hidden"><Avatar student={student} /></span>
-            <div className="min-w-0">
-              <h1 className="truncate text-2xl font-extrabold tracking-tight text-ink sm:text-[28px]">{t('dash.greeting', { name: student.first_name })}</h1>
-              <p className="mt-0.5 text-sm text-ink-secondary">{t('dash.greetingSub')}</p>
-              <p className="mt-2 flex flex-wrap gap-1.5 text-xs font-semibold">
-                {student.group ? <span className="rounded-full bg-brand-50 px-2.5 py-1 text-brand-700">{student.group.name}</span> : null}
-                {student.course ? <span className="rounded-full bg-surface-muted px-2.5 py-1 text-ink-secondary">{student.course.name}</span> : null}
-                {student.branch ? <span className="rounded-full bg-surface-muted px-2.5 py-1 text-ink-secondary">{student.branch.name}</span> : null}
-              </p>
-            </div>
+      <header className="sp-rise flex flex-wrap items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-4">
+          <Avatar student={student} size="lg" />
+          <div className="min-w-0">
+            <h1 className="truncate text-2xl font-extrabold tracking-tight text-ink sm:text-[28px]">{t('dash.greeting', { name: student.first_name })}</h1>
+            <p className="mt-0.5 text-sm text-ink-secondary">{todayCount ? t('dash.focusToday', { n: todayCount }) : t('dash.focusNone')} · {t('dash.greetingSub')}</p>
+            <p className="mt-2 flex flex-wrap gap-1.5 text-xs font-semibold">
+              {student.group ? <span className="rounded-full bg-brand-50 px-2.5 py-1 text-brand-700">{student.group.name}</span> : null}
+              {student.course ? <span className="rounded-full bg-surface px-2.5 py-1 text-ink-secondary ring-1 ring-border">{student.course.name}</span> : null}
+            </p>
           </div>
-          <dl className="grid grid-cols-3 gap-2 sm:gap-3 lg:w-[26rem]">
-            {[
-              { icon: UserCheck, label: t('dash.attendance'), value: pct(data.attendance.month.percent) },
-              { icon: Star, label: t('dash.avgScore'), value: data.performance.average_score ?? '—' },
-              { icon: Zap, label: 'XP', value: xp.total },
-            ].map(({ icon: Icon, label, value }) => (
-              <div key={label} className="rounded-2xl bg-surface-muted/80 px-3 py-3 ring-1 ring-border/60">
-                <dt className="flex items-start gap-1.5 text-[11px] font-semibold leading-tight text-ink-secondary"><Icon className="mt-px hidden size-3.5 shrink-0 text-brand-600 sm:block" aria-hidden /><span className="line-clamp-2 break-words">{label}</span></dt>
-                <dd className="mt-1 text-xl font-extrabold tabular-nums tracking-tight text-ink">{value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
-      </section>
+      </header>
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {/* Quick statistics */}
+      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[
+          { icon: UserCheck, label: t('dash.attendance'), value: pct(data.attendance.month.percent), xp: false },
+          { icon: Star, label: t('dash.avgScore'), value: data.performance.average_score ?? '—', xp: false },
+          { icon: Zap, label: 'XP', value: xp.total, xp: true },
+          { icon: Sparkles, label: t('dash.statLevel'), value: xp.level.level, xp: true },
+        ].map(({ icon: Icon, label, value, xp: isXp }) => (
+          <div key={label} className="sp-card sp-rise px-4 py-3.5">
+            <dt className="flex items-center gap-2 text-xs font-semibold text-ink-secondary">
+              <span className={cn('flex size-7 shrink-0 items-center justify-center rounded-[var(--ok-radius-sm)]', isXp ? 'bg-xp-soft text-xp-ink' : 'bg-brand-50 text-brand-600')}><Icon className="size-4" aria-hidden /></span>
+              <span className="min-w-0 truncate">{label}</span>
+            </dt>
+            <dd className="mt-2 text-2xl font-extrabold tabular-nums tracking-tight text-ink">{value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="grid gap-5 md:grid-cols-2">
         <NextLessonCard lesson={nextLesson} />
 
         {/* Current course */}
@@ -212,58 +214,55 @@ export function StudentDashboardPage() {
             <>
               <p className="truncate text-lg font-extrabold tracking-tight text-ink">{progress.course?.name ?? '—'}</p>
               <p className="text-sm text-ink-secondary">{progress.group?.name}</p>
-              <div className="mt-4 flex items-end justify-between">
+              <div className="mt-3 flex items-end justify-between">
                 <span className="text-3xl font-extrabold tabular-nums tracking-tight text-brand-700">{progress.percent === null ? '—' : `${progress.percent}%`}</span>
-                <span className="text-xs font-medium text-ink-muted">{t('dash.lessonsOf', { done: progress.lessons_done, total: progress.lessons_total })}</span>
+                <span className="text-xs font-medium text-ink-secondary">{t('dash.lessonsOf', { done: progress.lessons_done, total: progress.lessons_total })}</span>
               </div>
               <Bar value={progress.percent} className="mt-2" />
+              <Link to="/student/schedule" className="sp-press mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-[var(--ok-radius-md)] bg-brand-500 px-4 text-sm font-bold text-white hover:bg-brand-700">
+                {t('dash.continue')}<ArrowRight className="size-4" aria-hidden />
+              </Link>
             </>
           ) : <Empty>{t('hw.noGroup')}</Empty>}
-        </PCard>
-
-        {/* XP */}
-        <PCard title={t('dash.xp')} icon={<Zap className="size-4" aria-hidden />}
-          action={<Link to="/student/achievements" className={CARD_LINK}>{t('dash.details')}</Link>}
-          className="md:col-span-2 xl:col-span-1">
-          <div className="flex items-end justify-between gap-3">
-            <div>
-              <p className="text-3xl font-extrabold tabular-nums tracking-tight text-ink">{xp.total}<span className="ml-1 text-base font-bold text-ink-muted">XP</span></p>
-              <p className="mt-0.5 inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-700">
-                <Sparkles className="size-3.5" aria-hidden />{t('dash.level', { n: xp.level.level })}
-              </p>
-            </div>
-            <p className="text-right text-xs font-semibold text-brand-600">{t('dash.xpMonth', { n: xp.month.total })}</p>
-          </div>
-          <Bar value={xp.level.progress} className="mt-4" />
-          <p className="mt-1.5 text-xs text-ink-muted">{t('dash.xpToNext', { n: xp.level.next - xp.total })}</p>
         </PCard>
       </div>
 
       <div className="grid gap-5 xl:grid-cols-3">
-        {/* Homework preview */}
+        {/* Assignments */}
         <PCard title={t('dash.homeworkNext')} icon={<BookOpenCheck className="size-4" aria-hidden />} className="xl:col-span-2"
           action={<Link to="/student/homework" className={cn(CARD_LINK, 'inline-flex items-center gap-1')}>{t('nav.homework')}<ArrowRight className="size-3.5" aria-hidden /></Link>}>
-          {data.homework.not_submitted_count ? (
-            <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-danger-soft px-3 py-1 text-xs font-semibold text-danger">
-              <AlertCircle className="size-3.5" aria-hidden />{t('dash.notSubmittedCount', { n: data.homework.not_submitted_count })}
-            </p>
-          ) : null}
+          <p className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
+            <span className="rounded-full bg-brand-50 px-3 py-1 text-brand-700">{t('hw.state.awaiting')}: {data.homework.open_count}</span>
+            {data.homework.not_submitted_count ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-danger-soft px-3 py-1 text-danger">
+                <AlertCircle className="size-3.5" aria-hidden />{t('dash.notSubmittedCount', { n: data.homework.not_submitted_count })}
+              </span>
+            ) : null}
+            {data.homework.next_deadline ? <span className="rounded-full bg-surface-muted px-3 py-1 text-ink-secondary">{t('hw.deadline', { date: date(data.homework.next_deadline) })}</span> : null}
+          </p>
           {data.homework.open.length ? (
-            <div className={cn('grid gap-2.5', data.homework.open.length > 1 && 'md:grid-cols-2')}>{data.homework.open.map((hw) => <HomeworkMini key={hw.id} hw={hw} />)}</div>
+            <div className="grid gap-2.5 md:grid-cols-2">{data.homework.open.slice(0, 4).map((hw) => <HomeworkMini key={hw.id} hw={hw} />)}</div>
           ) : <Empty>{t('hw.emptyNext')}</Empty>}
         </PCard>
 
-        {/* Attendance */}
-        <PCard title={t('dash.attendance')} icon={<UserCheck className="size-4" aria-hidden />}
-          action={<Link to="/student/attendance" className={CARD_LINK}>{t('dash.details')}</Link>}>
-          <div className="flex items-center gap-5">
-            <ProgressRing value={data.attendance.month.percent} size={104} label={t('dash.attendance')} />
-            <dl className="space-y-2 text-sm">
-              <div><dt className="text-xs text-ink-muted">{t('dash.thisMonth')}</dt><dd className="font-bold text-ink">{data.attendance.month.attended} / {data.attendance.month.marked}</dd></div>
-              <div><dt className="text-xs text-ink-muted">{t('dash.overall')}</dt><dd className="font-bold text-ink">{pct(data.attendance.overall.percent)}</dd></div>
-            </dl>
-          </div>
-        </PCard>
+        <div className="space-y-5">
+          {/* XP & level */}
+          <PCard title={t('dash.xpLevel')} icon={<Zap className="size-4" aria-hidden />}
+            action={<Link to="/student/achievements" className={CARD_LINK}>{t('dash.details')}</Link>}>
+            <div className="flex items-end justify-between gap-3">
+              <p className="text-3xl font-extrabold tabular-nums tracking-tight text-ink">{xp.total}<span className="ml-1 text-base font-bold text-ink-muted">XP</span></p>
+              <p className="inline-flex items-center gap-1 rounded-full bg-xp-soft px-2.5 py-0.5 text-xs font-bold text-xp-ink ring-1 ring-xp/50">
+                <Sparkles className="size-3.5" aria-hidden />{t('dash.level', { n: xp.level.level })}
+              </p>
+            </div>
+            <Bar value={xp.level.progress} tone="xp" className="mt-4" />
+            <p className="mt-1.5 flex flex-wrap justify-between gap-x-3 text-xs text-ink-secondary">
+              <span>{t('dash.xpToLevel', { n: xp.level.level + 1, xp: xp.level.next - xp.total })}</span>
+              <span className="font-semibold text-xp-ink">{t('dash.xpMonth', { n: xp.month.total })}</span>
+            </p>
+          </PCard>
+          <LeaderboardPreview />
+        </div>
       </div>
 
       <div className="grid gap-5 xl:grid-cols-3">

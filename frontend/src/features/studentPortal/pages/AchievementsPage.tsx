@@ -39,15 +39,15 @@ const CODE_ICON: Record<AchievementCode, typeof Star> = {
 /** Medallion colours per rarity (fill gradient, rim, label pill). */
 const RARITY: Record<Rarity, { from: string; to: string; rim: string; pill: string; glow: string }> = {
   common: { from: '#7d8a83', to: '#4f5b55', rim: '#cbd6cf', pill: 'bg-surface-muted text-ink-secondary ring-1 ring-border', glow: '' },
-  rare: { from: '#3b82c4', to: '#1f4f8a', rim: '#bcd6f0', pill: 'bg-info-soft text-info', glow: 'shadow-[0_10px_28px_-14px_rgba(37,99,168,0.6)]' },
-  epic: { from: '#2f8f5b', to: '#164a2e', rim: '#a3d3bb', pill: 'bg-brand-50 text-brand-700', glow: 'shadow-[0_10px_28px_-14px_rgba(31,95,60,0.65)]' },
-  legendary: { from: '#f6c453', to: '#b7791f', rim: '#fde7a8', pill: 'bg-[#fff4d6] text-[#8a5a00]', glow: 'shadow-[0_12px_32px_-12px_rgba(183,121,31,0.7)]' },
+  rare: { from: '#8b6fe0', to: '#5b3fc0', rim: '#e6ddfb', pill: 'bg-info-soft text-info', glow: 'shadow-[0_10px_28px_-14px_rgba(91,63,192,0.55)]' },
+  epic: { from: '#4a2fb0', to: '#26107a', rim: '#cdc0f1', pill: 'bg-brand-50 text-brand-700', glow: 'shadow-[0_10px_28px_-14px_rgba(38,16,122,0.6)]' },
+  legendary: { from: '#f5b42b', to: '#c98a0a', rim: '#fde7a8', pill: 'bg-[#fff4d6] text-[#8a5a00]', glow: 'shadow-[0_12px_32px_-12px_rgba(183,121,31,0.7)]' },
 }
 
 const SERIES = [
-  { key: 'xp_attendance', color: '#2f8f5b', label: 'gam.part.attendance' },
-  { key: 'xp_homework', color: '#2563a8', label: 'gam.part.homework' },
-  { key: 'xp_tests', color: '#c27c0e', label: 'gam.part.tests' },
+  { key: 'xp_attendance', color: '#26107a', label: 'gam.part.attendance' },
+  { key: 'xp_homework', color: '#f5b42b', label: 'gam.part.homework' },
+  { key: 'xp_tests', color: '#8b6fe0', label: 'gam.part.tests' },
 ] as const
 
 function store<T>(key: string, fallback: T): [() => T, (value: T) => void] {
@@ -148,7 +148,7 @@ function LevelCard({ data }: { data: AchievementsOverview }) {
               className="motion-safe:transition-[stroke-dasharray] motion-safe:duration-1000 motion-safe:ease-out" />
             <defs>
               <linearGradient id="lvl" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#3aa36b" /><stop offset="1" stopColor="#1f5f3c" />
+                <stop offset="0" stopColor="#4a2fb0" /><stop offset="1" stopColor="#26107a" />
               </linearGradient>
             </defs>
           </svg>
@@ -431,7 +431,7 @@ function TimelineCard({ events }: { events: TimelineEvent[] }) {
 // Celebration
 // ---------------------------------------------------------------------------
 
-const CONFETTI = ['#2f8f5b', '#f6c453', '#2563a8', '#a3d3bb', '#c27c0e', '#1f5f3c']
+const CONFETTI = ['#26107a', '#f5b42b', '#8b6fe0', '#cdc0f1', '#c98a0a', '#fde7a8']
 
 function Celebration({ level, onClose }: { level: number; onClose: () => void }) {
   const { t } = usePortalI18n()

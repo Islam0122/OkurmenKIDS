@@ -21,6 +21,13 @@
   --color-ink-secondary: #68736c;
   --color-ink-muted: #89938d;
 
+  /* Semantic success + XP accent (new names; used by the student cabinet). */
+  --color-success: #278456;
+  --color-success-soft: #e8f4ee;
+  --color-xp: #f5b42b;
+  --color-xp-soft: #fff7e5;
+  --color-xp-ink: #7a4e00;
+
   --color-danger: #c7402e;
   --color-danger-soft: #fbeae7;
   --color-warning: #b4790f;
@@ -310,22 +317,69 @@
 /* Student & Parent Portal (features/studentPortal) — premium, calm, kid-friendly.
    Manrope for every heading and number, the brand green as the only accent,
    motion short and subtle, and none at all for prefers-reduced-motion. */
+/* OkurmenKIDS student brand. The tokens are re-pointed ONLY while the student
+   cabinet is mounted: `.sp-theme` is put on <html> by StudentPortalLayout (so
+   portalled dialogs inherit it too, like `.cms-theme`) and removed on unmount.
+   Teacher, admin and every other role keep the original palette.
+   Yellow #F5B42B = XP / rewards, deep purple #26107A = primary + navigation,
+   green stays semantic (success) only. */
+.sp-theme, .sp-root {
+  --ok-primary: #26107a;
+  --ok-secondary: #f5b42b;
+  --ok-background: #f7f7fa;
+  --ok-surface: #ffffff;
+  --ok-text-primary: #24213a;
+  --ok-text-secondary: #8b8999;
+  --ok-border: #ecebf1;
+  --ok-purple-soft: #f2edff;
+  --ok-yellow-soft: #fff7e5;
+  --ok-success: #278456;
+  --ok-error: #dc4c4c;
+  --ok-warning: #e99a27;
+  --ok-radius-sm: 8px;
+  --ok-radius-md: 12px;
+  --ok-radius-lg: 16px;
+  --ok-ease: 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --color-brand-50: #f2edff;
+  --color-brand-100: #e6ddfb;
+  --color-brand-200: #cdc0f1;
+  --color-brand-500: #26107a;
+  --color-brand-600: #26107a;
+  --color-brand-700: #1b0a5c;
+  --color-surface-muted: #f7f7fa;
+  --color-surface-hover: #f2edff;
+  --color-border: #ecebf1;
+  --color-border-strong: #d9d6e4;
+  --color-ink: #24213a;
+  /* #8B8999 is 3.4:1 on white — fine for metadata, too light for body copy,
+     so secondary text uses a slightly deeper tone of the same hue (5:1). */
+  --color-ink-secondary: #6b6880;
+  --color-ink-muted: #8b8999;
+  --color-danger: #dc4c4c;
+  --color-danger-soft: #fdeeee;
+  --color-warning: #a8650a;
+  --color-warning-soft: #fff7e5;
+  --color-info: #26107a;
+  --color-info-soft: #f2edff;
+}
 .sp-root {
   font-family: var(--font-display);
   font-feature-settings: "tnum" 0;
   -webkit-font-smoothing: antialiased;
+  background: var(--ok-background);
+  color: var(--ok-text-primary);
 }
 .sp-card {
-  border-radius: 1.125rem;
+  border-radius: var(--ok-radius-lg);
   background: var(--color-surface);
-  border: 1px solid rgb(225 231 226 / 0.7);
-  box-shadow: 0 1px 2px rgb(16 24 20 / 0.04), 0 8px 24px -12px rgb(16 24 20 / 0.08);
-  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  border: 1px solid var(--ok-border);
+  box-shadow: 0 1px 2px rgb(38 16 122 / 0.04);
+  transition: box-shadow var(--ok-ease), border-color var(--ok-ease);
 }
 .sp-card-hover:hover {
   border-color: var(--color-brand-200);
-  box-shadow: 0 1px 2px rgb(16 24 20 / 0.05), 0 14px 32px -16px rgb(31 95 60 / 0.25);
-  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgb(38 16 122 / 0.05), 0 8px 20px -12px rgb(38 16 122 / 0.18);
 }
 @keyframes sp-rise {
   from { opacity: 0; transform: translateY(6px); }
@@ -352,7 +406,7 @@
 }
 .sp-grow { transform-origin: left; animation: sp-grow 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .sp-sheet { animation: sp-sheet 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.sp-press { transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+.sp-press { transition: transform 0.15s ease, background-color var(--ok-ease), color var(--ok-ease), box-shadow var(--ok-ease); }
 .sp-press:active { transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) {
   .sp-rise, .sp-grow, .sp-sheet, .sp-skeleton { animation: none; }
