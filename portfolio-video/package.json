@@ -25,7 +25,7 @@
   },
   "scripts": {
     "dev": "remotion studio",
-    "render": "remotion render Showcase out/okurmenkids-lms-showcase.mp4 --crf=16 --image-format=jpeg --jpeg-quality=95",
+    "render": "remotion render Showcase out/okurmenkids-lms-showcase.mp4 --crf=16 --pixel-format=yuv420p --color-space=bt709 --image-format=jpeg --jpeg-quality=95",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"
